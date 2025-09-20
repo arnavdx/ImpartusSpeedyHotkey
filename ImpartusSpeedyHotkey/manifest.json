@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Impartus Speedy Hotkey",
+  "version": "2.0",
+  "description": "Change Impartus playback speed with keyboard shortcuts",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["scripting", "activeTab"],
+  "commands": {
+    "x1": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+7"
+      },
+      "description": "Speed 1x"
+    },
+	"x125": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+8"
+      },
+      "description": "Speed 1.25x"
+    },
+	"x15": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+9"
+      },
+      "description": "Speed 2x"
+    }
+  },
+  "icons": {
+    "128": "128.png"
+  },
+"content_scripts": [
+    {
+      "matches": ["https://a.impartus.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
